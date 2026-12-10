@@ -1,0 +1,9 @@
+_______________ coverage: platform linux, python 3.11.15-final-0 _______________
+
+Name           Stmts   Miss  Cover
+----------------------------------
+main.py           51      0   100%
+test_main.py      65      0   100%
+----------------------------------
+TOTAL            116      0   100%
+13 passed, 1 warning in 60.00s

@@ -162,3 +162,67 @@ git push
 - Leader: _your name_
 - Dev1: _name_
 - Dev2: _name_
+
+## DevSecOps security pipeline
+
+**Project:** a security pipeline for this FastAPI application using Semgrep, Trivy and OWASP ZAP.
+Full report (French): [`report_devsecops.pdf`](report_devsecops.pdf) / [`docs/report.md`](docs/report.md).
+
+### Objectives
+
+Check security automatically on every change: source code (SAST), dependencies and configuration
+(SCA), and the running application (DAST). The existing lint, test and coverage jobs are kept.
+
+### Technologies
+
+FastAPI, Uvicorn, Pytest, Pylint, GitHub Actions, Semgrep, Trivy, OWASP ZAP, Docker (optional).
+
+### Architecture
+
+```
+push / pull request / manual
+  +--> pylint --+--> run-test --+--> zap     (DAST, passive baseline)
+  |             |               +--> docker  (build + HTTP check)
+  |             +--> calculate-coverage
+  +--> semgrep  (SAST)
+  +--> trivy    (dependencies, secrets, configuration)
+```
+
+| Tool | Reports | Fails the pipeline on |
+|---|---|---|
+| Semgrep | all severities | ERROR severity |
+| Trivy | all severities | HIGH or CRITICAL (fixable vulnerabilities only) |
+| OWASP ZAP | all alerts | FAIL rules or scan errors (warnings do not block) |
+
+Reports are saved as artifacts of each run (Actions tab, open a run, scroll to *Artifacts*).
+
+### Run the security checks locally
+
+```bash
+semgrep scan --metrics=off --config p/python --config p/security-audit --config p/secrets .
+trivy fs --scanners vuln,secret,misconfig --skip-dirs .venv .
+
+uvicorn main:app &                       # terminal 1: start the API
+curl -i http://127.0.0.1:8000/           # health check
+zaproxy -cmd -autorun "$PWD/zap/local-plan.yaml"   # passive scan, report in evidence/
+
+docker build -t fastapi-devsecops . && docker run --rm -p 8000:8000 fastapi-devsecops   # optional
+```
+
+### Actual results
+
+| Check | Result |
+|---|---|
+| Pytest | 13/13 passed, 100 % coverage (before and after) |
+| Pylint | 10.00/10 (before the changes) |
+| Semgrep | 1 finding: wildcard CORS in `main.py` (not fixed, to keep behaviour) |
+| Trivy | before: 3 CVEs (1 critical, 1 high, 1 medium); after: 1 medium |
+| ZAP (local) | 2 low alerts |
+| ZAP (GitHub) | 0 high, 0 medium, 3 low, 2 informational |
+| Pipeline | [failed on the Trivy gate](https://github.com/najmedine23/tp2devops/actions/runs/48629656965), then [passed after the dependency fix](https://github.com/najmedine23/tp2devops/actions/runs/48632071149) |
+
+### Limitations
+
+Passive and unauthenticated DAST only. CI installs the unpinned `requirements.txt` while Trivy scans
+`uv.lock`. The Docker image itself is not scanned. The pull-request and manual triggers are configured
+but were not exercised. `.gitlab-ci.yml` does not include the security stages. No deployment (CD).

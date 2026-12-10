@@ -1,0 +1,46 @@
+2026-12-10T20:17:54+01:00	INFO	[vulndb] Need to update DB
+2026-12-10T20:17:54+01:00	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-10T20:17:54+01:00	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-10T20:20:38+01:00	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-10T20:20:40+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T20:20:40+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-10T20:20:43+01:00	INFO	[checks-client] Need to update the checks bundle
+2026-12-10T20:20:43+01:00	INFO	[checks-client] Downloading the checks bundle...
+2026-12-10T20:21:22+01:00	INFO	[secret] Secret scanning is enabled
+2026-12-10T20:21:22+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
+2026-12-10T20:21:22+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.71/guide/scanner/secret#recommendation for faster secret detection
+2026-12-10T20:21:25+01:00	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="site-packages directory not found"
+2026-12-10T20:21:25+01:00	INFO	Number of language-specific files	num=1
+2026-12-10T20:21:25+01:00	INFO	[uv] Detecting vulnerabilities...
+2026-12-10T20:21:25+01:00	INFO	Detected config files	num=0
+
+Report Summary
+
+┌─────────┬──────┬─────────────────┬─────────┬───────────────────┐
+│ Target  │ Type │ Vulnerabilities │ Secrets │ Misconfigurations │
+├─────────┼──────┼─────────────────┼─────────┼───────────────────┤
+│ uv.lock │  uv  │        3        │    -    │         -         │
+└─────────┴──────┴─────────────────┴─────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+uv.lock (uv)
+============
+Total: 3 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 1, CRITICAL: 1)
+
+┌───────────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────────┐
+│      Library      │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                            │
+├───────────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ certifi           │ CVE-2026-144304 │ CRITICAL │ fixed  │ 2026.7.22         │ 2026.10.18    │ certifi: Certifi: Removal of emSign root cerificate         │
+│                   │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-144304                 │
+├───────────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ dnspython         │ CVE-2026-128089 │ HIGH     │        │ 2.9.0             │ 2.9.2         │ dnspython is a DNS toolkit for Python. Prior to version     │
+│                   │                 │          │        │                   │               │ 2.9.2, the...                                               │
+│                   │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-128089                 │
+├───────────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ opentelemetry-api │ CVE-2026-126360 │ MEDIUM   │        │ 1.45.1            │ 1.45.2        │ opentelemetry-api: opentelemetry-api: Denial of Service via │
+│                   │                 │          │        │                   │               │ regular expression backtracking                             │
+│                   │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-126360                 │
+└───────────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────────┘

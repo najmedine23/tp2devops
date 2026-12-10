@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /home/star/devsecops-tp2devops/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/star/devsecops-tp2devops
+configfile: pyproject.toml
+plugins: cov-7.1.0, platformdirs-4.14.10, anyio-4.16.0
+collecting ... collected 13 items
+
+test_main.py::test_root PASSED                                           [  7%]
+test_main.py::test_addition PASSED                                       [ 15%]
+test_main.py::test_soustraction PASSED                                   [ 23%]
+test_main.py::test_soustraction_negative_result PASSED                   [ 30%]
+test_main.py::test_soustraction_invalid_input PASSED                     [ 38%]
+test_main.py::test_greeting PASSED                                       [ 46%]
+test_main.py::test_current_ip_without_network PASSED                     [ 53%]
+test_main.py::test_multiply PASSED                                       [ 61%]
+test_main.py::test_divide PASSED                                         [ 69%]
+test_main.py::test_divide_by_zero PASSED                                 [ 76%]
+test_main.py::test_list_items PASSED                                     [ 84%]
+test_main.py::test_remove_item PASSED                                    [ 92%]
+test_main.py::test_remove_missing_item PASSED                            [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /home/star/devsecops-tp2devops/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.15-final-0 _______________
+
+Name           Stmts   Miss  Cover
+----------------------------------
+main.py           51      0   100%
+test_main.py      65      0   100%
+----------------------------------
+TOTAL            116      0   100%
+======================== 13 passed, 1 warning in 58.08s ========================
+
+------------------------------------
+Your code has been rated at 10.00/10
+

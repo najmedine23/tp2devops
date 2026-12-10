@@ -1,0 +1,31 @@
+Found Java version 21.0.13.0.3
+Available memory: 7729 MB
+Using JVM args: -Xmx1932m
+Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true
+84117 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /tmp/claude-1000/s/976246447138/scratchpad/zaphome/config.xml
+117168 [main] INFO  org.parosproxy.paros.Constant - Creating directory /tmp/claude-1000/s/976246447138/scratchpad/zaphome/session
+118753 [main] INFO  org.parosproxy.paros.Constant - Creating directory /tmp/claude-1000/s/976246447138/scratchpad/zaphome/dirbuster
+118753 [main] INFO  org.parosproxy.paros.Constant - Creating directory /tmp/claude-1000/s/976246447138/scratchpad/zaphome/fuzzers
+118754 [main] INFO  org.parosproxy.paros.Constant - Creating directory /tmp/claude-1000/s/976246447138/scratchpad/zaphome/plugin
+This ZAP installation is over a year old - its probably very out of date
+Job openapi set apiUrl = http://127.0.0.1:8000/openapi.json
+Job openapi set targetUrl = http://127.0.0.1:8000
+Job spider set url = http://127.0.0.1:8000/
+Job spider set maxDuration = 1
+Job passiveScan-wait set maxDuration = 2
+Job report set template = traditional-html
+Job report set reportDir = ../evidence
+Job report set reportFile = zap-report.html
+Job openapi started
+Job openapi added 9 URLs
+Job openapi finished, time taken: 00:00:34
+Job spider started
+Job spider requesting URL http://127.0.0.1:8000
+Job spider found 13 URLs
+Job spider finished, time taken: 00:00:03
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:01
+Job report started
+Job report generated report /home/star/devsecops-tp2devops/zap/../evidence/zap-report.html
+Job report finished, time taken: 00:00:20
+Automation plan succeeded!
