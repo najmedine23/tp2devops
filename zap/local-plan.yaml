@@ -1,0 +1,26 @@
+# Local passive scan with the ZAP Automation Framework (no Docker, no active scan).
+# Run from the repository root while the API listens on 127.0.0.1:8000.
+env:
+  contexts:
+    - name: fastapi
+      urls: ["http://127.0.0.1:8000"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: openapi
+    parameters:
+      apiUrl: http://127.0.0.1:8000/openapi.json
+      targetUrl: http://127.0.0.1:8000
+  - type: spider
+    parameters:
+      url: http://127.0.0.1:8000/
+      maxDuration: 1
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: ../evidence
+      reportFile: zap-report.html
